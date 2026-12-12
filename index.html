@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Ruang Aksara</title>
+<title>Est's Safeplace</title>
 <meta name="claude:search" content="Arsip tulisan pribadi berwarna pastel untuk fanfiksi, AU, cerpen, dan puisi. Ada rak karya dengan pencarian dan filter, mode baca dengan tema dan ukuran font, serta mode tulis dengan multi-bab dan backup JSON. Mirip blog sastra atau perpustakaan digital mungil.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -65,11 +65,11 @@ const SEED=[
  summary:'Tentang pulang ke kota lama dan menyadari yang berubah bukan jalanannya.',
  date:'2026-12-01',chapters:[{title:'',body:'Hujan turun pelan di kota ini,\nseperti tamu yang takut mengetuk.\nTrotoar menyimpan jejak kaki lama,\ntapi tak satu pun mengenali langkahku.\n\nKedai di sudut itu masih menyala,\nlampunya kuning, seperti dulu.\nHanya bangku di dekat jendela\nkini diduduki orang yang tak kukenal.\n\nAku menaruh rindu di tepi cangkir,\nmembiarkannya dingin perlahan.\nBarangkali pulang bukan soal alamat,\nmelainkan siapa yang masih menyebut namamu.'}]}
 ];
-const PROFILE0={title:'Ruang Aksara',pen:'Senja Kirana',bio:'Penulis amatir yang percaya setiap kalimat berhak punya rumah.\nTempat menyimpan fanfik, AU, cerpen, dan puisi dari sudut kamar.'};
+const PROFILE0={title:"Est's Safeplace",pen:'Esther Lovegory',bio:'Just a girl who write for fun'};
 
 function load(){
  try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(Array.isArray(d.works))return d}}catch(e){}
- return {works:SEED,profile:PROFILE0,cats:[]};
+ return {works:[],profile:PROFILE0,cats:[]};
 }
 
 function Chip({cls,children}){return <span className={'inline-block text-xs font-bold px-2.5 py-0.5 rounded-full border '+cls}>{children}</span>}
@@ -277,6 +277,7 @@ function App(){
  const [q,setQ]=useState('');const [cat,setCat]=useState('Semua');const [tag,setTag]=useState('');
  const [editP,setEditP]=useState(false);const [bk,setBk]=useState(false);
  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,works,profile,cats}))}catch(e){}},[works,profile,cats]);
+ useEffect(()=>{document.title=profile.title||'Arsip Tulisan'},[profile.title]);
  const tags=useMemo(()=>[...new Set([...PRESET,...works.flatMap(w=>w.tags)])],[works]);
  const list=useMemo(()=>{
   const s=q.trim().toLowerCase();
@@ -327,7 +328,7 @@ function App(){
    <div className="grid gap-5 mt-6 sm:grid-cols-2 lg:grid-cols-3 items-start">
     {list.map(x=><Card key={x.id} w={x} onOpen={()=>{setCur(x.id);setView('read')}}/>)}
    </div>
-   {!list.length&&<p className="text-center text-stone-400 py-16">Tidak ada karya yang cocok ☁️</p>}
+   {!list.length&&<p className="text-center text-stone-400 py-16">{works.length?'Tidak ada karya yang cocok ☁️':'Belum ada tulisan. Klik "Drafting for 🍓🍵✨" untuk mulai menulis ✿'}</p>}
   </>}
   {bk&&<Backup works={works} profile={profile} cats={cats} onClose={()=>setBk(false)} onRestore={d=>{setCats(d.v===2?d.cats:[...BASE,...(d.cats||[])]);setWorks(d.works);if(d.profile)setProfile(d.profile)}}/>}
   <footer className="text-center text-xs text-stone-400 mt-16">dibuat dengan ♡ — {profile.pen}</footer>
